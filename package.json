@@ -1,0 +1,36 @@
+{
+  "name": "coinlens",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.2",
+    "clsx": "^2.1.1",
+    "cobe": "^0.6.5",
+    "framer-motion": "^11.18.2",
+    "geist": "^1.7.2",
+    "globe.gl": "^2.46.2",
+    "lightweight-charts": "^4.2.3",
+    "lucide-react": "^0.447.0",
+    "next": "^14.2.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tesseract.js": "^5.1.1",
+    "three": "^0.186.1",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^18.3.31",
+    "@types/three": "^0.183.1",
+    "@types/web-push": "^3.6.4",
+    "autoprefixer": "^10.6.1",
+    "postcss": "^8.5.28",
+    "tailwindcss": "3.4",
+    "typescript": "^5.9.3"
+  }
+}

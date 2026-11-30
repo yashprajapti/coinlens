@@ -1,0 +1,36 @@
+# One-command deploy on your own server with your own domain + automatic HTTPS:
+#   1. point your domain's A record to the server IP
+#   2. put your keys in .env.production (see .env.example) and set DOMAIN=coinlens.ai there
+#   3. docker compose --env-file .env.production up -d --build
+services:
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_SITE_URL: https://${DOMAIN}
+        NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${NEXT_PUBLIC_VAPID_PUBLIC_KEY}
+        NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION}
+    env_file: .env.production
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [app]
+    restart: unless-stopped
+  # the 24/7 scanner: calls the scan endpoint every 15 minutes
+  cron:
+    image: curlimages/curl:latest
+    entrypoint: ["/bin/sh", "-c", "while true; do curl -s -H \"Authorization: Bearer $$CRON_SECRET\" http://app:3000/api/cron/scan > /dev/null; sleep 900; done"]
+    environment:
+      CRON_SECRET: ${CRON_SECRET}
+    depends_on: [app]
+    restart: unless-stopped
+volumes:
+  caddy_data:

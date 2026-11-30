@@ -1,0 +1,15 @@
+# Runs the CoinLens 24/7 scanner. Add two repository secrets (GitHub → Settings → Secrets → Actions):
+#   APP_URL      e.g. https://coinlens.vercel.app
+#   CRON_SECRET  same value as the CRON_SECRET env var on Vercel
+name: CoinLens scanner
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # every 15 min (GitHub may delay a few minutes)
+  workflow_dispatch: {}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Run scan
+        run: curl -fsS -m 90 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.APP_URL }}/api/cron/scan"
